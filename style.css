@@ -1,0 +1,264 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: url("img.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    position: relative;
+    color: white;
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* CONTAINER */
+
+.container{
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+/* HEADER */
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.header h1{
+    background: linear-gradient(to right,#ffffff,#a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header p{
+    font-size: 18px;
+    color: #d1d5db;
+}
+
+.profile-btn{
+    padding: 14px 28px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 25px rgba(99,102,241,0.5);
+}
+
+.profile-btn:hover{
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 35px rgba(139,92,246,0.7);
+}
+
+/* SUMMARY CARDS */
+
+.cards{
+    display: flex;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.card{
+    flex: 1;
+    padding: 30px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+    transition: 0.4s;
+    cursor: pointer;
+    animation: float 5s ease-in-out infinite;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+    border-color: #8b5cf6;
+    box-shadow: 0 0 35px rgba(139,92,246,0.4);
+}
+
+.card-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-top span{
+    font-size: 28px;
+}
+
+.card h3{
+    color: #d1d5db;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.card h2{
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.card p{
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+/* MAIN SECTION */
+
+.main-section{
+    display: flex;
+    gap: 30px;
+}
+
+/* COMMON SECTION */
+
+.categories,
+.transactions{
+    flex: 1;
+    padding: 30px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+}
+
+/* TITLES */
+
+.section-title{
+    margin-bottom: 25px;
+}
+
+.section-title h2{
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* CATEGORY ITEMS */
+
+.category-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 18px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.category-item:hover{
+    padding-left: 10px;
+    color: #8b5cf6;
+}
+
+.category-item:last-child{
+    border-bottom: none;
+}
+
+/* TRANSACTION CARDS */
+
+.transaction-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    .transaction-card:hover{
+    transform: translateY(-4px) scale(1.01);
+}
+    cursor: pointer;
+}
+
+.transaction-card:hover{
+    transform: scale(1.02);
+    background: rgba(139,92,246,0.18);
+    box-shadow: 0 0 20px rgba(139,92,246,0.25);
+}
+
+.transaction-card h4{
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.transaction-card p{
+    font-size: 14px;
+    color: #d1d5db;
+}
+
+.transaction-card span{
+    font-size: 18px;
+    font-weight: 700;
+    color: #f87171;
+}
+
+/* FLOAT ANIMATION */
+
+@keyframes float{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-6px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px){
+
+    .cards{
+        flex-direction: column;
+    }
+
+    .main-section{
+        flex-direction: column;
+    }
+
+    .header{
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .header h1{
+        font-size: 38px;
+    }
+
+}
